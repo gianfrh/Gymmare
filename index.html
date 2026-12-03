@@ -1,19 +1,19 @@
 <!doctype html><html lang="it"><head><meta name="theme-color" content="#2a56e0"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Scheda Allenamento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
 <style>
 /* Layout: app a una colonna per il telefono in palestra. Tab in alto, sessione a schede, recupero indicato su ogni esercizio. */
 :root{
-  --bg:#eceff2; --surface:#ffffff; --surface2:#e3e7ec; --fg:#12171c; --muted:#5b6672; --line:#d3d9e0;
+  --bg:#f5f6f7; --surface:#ffffff; --surface2:#eef0f2; --fg:#16191d; --muted:#6b737c; --line:#e4e7ea;
   --accent:#2a56e0; --accent-fg:#ffffff; --good:#17794a; --good-bg:#dcf1e6; --warn:#9a5b00; --warn-bg:#fbeccc; --bad:#b3261e; --bad-bg:#f8dcda;
-  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,sans-serif;
+  --display:'Barlow',system-ui,sans-serif; --body:'Barlow',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1216; --surface:#171d23; --surface2:#222a32; --fg:#e8edf2; --muted:#93a0ad; --line:#2d3641;
+  --bg:#101215; --surface:#181b1f; --surface2:#22262b; --fg:#e9ecef; --muted:#8d949c; --line:#2a2f35;
   --accent:#7f9cff; --accent-fg:#0b1020; --good:#58d196; --good-bg:#12301f; --warn:#f0b24a; --warn-bg:#35280d; --bad:#ff8d85; --bad-bg:#3a1714; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e1216; --surface:#171d23; --surface2:#222a32; --fg:#e8edf2; --muted:#93a0ad; --line:#2d3641;
+  --bg:#101215; --surface:#181b1f; --surface2:#22262b; --fg:#e9ecef; --muted:#8d949c; --line:#2a2f35;
   --accent:#7f9cff; --accent-fg:#0b1020; --good:#58d196; --good-bg:#12301f; --warn:#f0b24a; --warn-bg:#35280d; --bad:#ff8d85; --bad-bg:#3a1714; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.4 var(--body);padding-inline:16px;padding-block:0 120px}
@@ -21,59 +21,45 @@ body{background:var(--bg);color:var(--fg);font:16px/1.4 var(--body);padding-inli
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font:700 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0}
-.tabs{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:12px;margin-block:4px 16px}
-.tabs button{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:600;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-h2{font:700 22px/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
-h3{font:700 20px/1.15 var(--display);letter-spacing:.01em;margin:0}
+h1{font:600 22px/1.1 var(--display);margin:0}
+.tabs{display:flex;gap:4px;background:var(--surface2);padding:3px;border-radius:10px;margin-block:4px 20px}
+.tabs button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;font-weight:500;font-size:15px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:none}
+h2{font:600 19px/1.2 var(--display);margin:0 0 8px}
+h3{font:600 17px/1.25 var(--display);margin:0}
 .muted{color:var(--muted)}
 .stack{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card{background:var(--surface);border:1px solid transparent;border-radius:12px;padding:16px}
 .day{display:flex;flex-direction:column;gap:10px}
 .day .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.day .num{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.btn{border:1px solid var(--line);background:var(--surface);padding:11px 16px;border-radius:10px;font-weight:600}
+.day .num{font:500 13px var(--body);color:var(--muted)}
+.btn{border:1px solid var(--line);background:transparent;padding:11px 16px;border-radius:10px;font-weight:500}
 .btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger{color:var(--bad);border-color:transparent}
 .btn.small{padding:7px 12px;font-size:14px}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .sessionhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .stat{font:600 15px var(--body);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
-.bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden;margin-bottom:16px}
+.bar{height:3px;border-radius:2px;background:var(--surface2);overflow:hidden;margin-bottom:16px}
 .bar i{display:block;height:100%;background:var(--good);width:0;transition:width .25s}
-.sec{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.sec{font:500 14px var(--body);color:var(--muted);margin:28px 0 8px}
 .warm .wi{border-bottom:1px solid var(--line)}
 .warm .wi:last-child{border-bottom:0}
 .warm label{display:flex;gap:12px;align-items:center;padding:10px 0}
 .whow{margin:-4px 0 10px 34px;font-size:14px}
-.whow summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+.whow summary{cursor:pointer;color:var(--muted);font-weight:500;font-size:13px}
 .whow p{margin:6px 0 0;color:var(--fg)}
 .warm input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .warm .rx{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
 .warm label.done span:first-of-type{text-decoration:line-through;color:var(--muted)}
 .block{display:flex;flex-direction:column;gap:10px}
-.block.ss{border-left:3px solid var(--accent);padding-left:10px}
-.sslabel{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.block.ss{border-left:2px solid var(--line);padding-left:10px}
+.sslabel{font:500 14px var(--body);color:var(--muted)}
 .exhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.ab{display:inline-block;min-width:22px;text-align:center;background:var(--accent);color:var(--accent-fg);border-radius:6px;font:700 13px var(--display);padding:1px 6px;margin-right:6px}
+.ab{display:inline-block;min-width:20px;text-align:center;background:var(--surface2);color:var(--fg);border-radius:6px;font:600 13px var(--body);padding:1px 6px;margin-right:6px}
 .scheme{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cue{font-size:14px;color:var(--muted);margin:4px 0 0}
-.figs{display:flex;gap:8px;margin-top:10px}
-.fig{flex:1;min-width:0;max-width:220px;background:var(--bg);border-radius:10px;padding:4px;position:relative}
-.fig span{position:absolute;left:8px;top:6px;font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.fig svg{width:100%;height:auto;max-height:150px;display:block}
-.fig .near,.fig .far,.fig .eq{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.fig .near{stroke:var(--fg);stroke-width:3.2}
-.fig .far{stroke:var(--muted);stroke-width:3}
-.fig .eq{stroke:var(--accent);stroke-width:2.6;opacity:.75}
-.fig .eq.thin{stroke-width:.9;opacity:.6}
-.fig .head{fill:none;stroke:var(--fg);stroke-width:2.6}
-.fig .wt{fill:var(--accent)}
-.fig .gr{stroke:var(--line);stroke-width:1.2}
-.photos{display:flex;gap:8px;margin-top:10px}
-.photos img{flex:1;min-width:0;max-width:100%;height:auto;border-radius:10px;display:block}
-.vid{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent)}
+.vid{display:inline-block;font-size:14px;color:var(--accent)}
 .last{margin-top:10px;font-size:14px;display:flex;flex-direction:column;gap:6px}
 .last .hist{color:var(--muted);font-variant-numeric:tabular-nums}
 .pill{display:inline-block;align-self:flex-start;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
@@ -84,18 +70,18 @@ h3{font:700 20px/1.15 var(--display);letter-spacing:.01em;margin:0}
 .sets{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .set{display:grid;grid-template-columns:34px 1fr 1fr 48px;gap:8px;align-items:center}
 .set.nokg{grid-template-columns:34px 1fr 48px}
-.set .n{font:700 16px var(--display);color:var(--muted);text-align:center}
+.set .n{font:500 15px var(--body);color:var(--muted);text-align:center}
 .fld{position:relative}
-.fld input{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:0 38px 0 12px;font:600 18px var(--body);font-variant-numeric:tabular-nums}
+.fld input{width:100%;min-width:0;height:48px;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--fg);padding:0 38px 0 12px;font:600 18px var(--body);font-variant-numeric:tabular-nums}
 .fld em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--muted);pointer-events:none}
-.chk{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;place-items:center}
+.chk{height:48px;border:1px solid var(--line);border-radius:10px;background:transparent;display:grid;place-items:center}
 .chk svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .set.done .chk{background:var(--good);border-color:var(--good)}
 .set.done .chk svg{stroke:var(--surface)}
 .set.done input{color:var(--muted)}
-.addset{margin-top:8px}
+.addset{margin-top:8px;border-color:transparent;padding-inline:0;color:var(--muted)}
 details.prog{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-details.prog summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
+details.prog summary{cursor:pointer;font-weight:500;font-size:14px;color:var(--muted);list-style:none}
 details.prog summary::-webkit-details-marker{display:none}
 details.prog summary::before{content:"+ "}
 details.prog[open] summary::before{content:"− "}
@@ -103,7 +89,7 @@ details.prog[open] summary::before{content:"− "}
 .pg p{margin:0}
 .pg ol,.pg ul{margin:4px 0 0;padding-left:20px}
 .pg li{margin:3px 0}
-.pg .t{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.pg .t{font:600 13px var(--body);color:var(--fg);display:block}
 .pg .warn{background:var(--warn-bg);color:var(--fg);border-radius:8px;padding:8px 10px}
 .pg .warn .t{color:var(--warn)}
 .finish{margin-top:24px;display:flex;flex-direction:column;gap:10px}
@@ -122,7 +108,7 @@ details.prog[open] summary::before{content:"− "}
 .prow .nm{min-width:0;overflow-wrap:anywhere}
 /* Report */
 .reminder{border-color:var(--accent)}
-.rtag{font:700 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.rtag{font:500 13px var(--body);color:var(--accent)}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rnav h2{margin:0;text-align:center;font-size:20px}
 .rnav .btn{min-width:44px;font-size:18px;line-height:1}
@@ -130,7 +116,7 @@ details.prog[open] summary::before{content:"− "}
 .rnote{margin:0 0 8px;font-size:13px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kpi div{background:var(--surface2);border-radius:10px;padding:10px 6px;text-align:center}
-.kpi b{display:block;font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.kpi b{display:block;font:600 20px var(--body);font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--muted)}
 .card .kpi+.wbars{margin-top:14px}
 .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
@@ -143,7 +129,7 @@ details.prog[open] summary::before{content:"− "}
 .tr.up{color:var(--good)}
 .tr.down{color:var(--warn)}
 .gbar{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:7px 0}
-.gbar .track{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.gbar .track{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}
 .gbar i{display:block;height:100%;border-radius:5px;background:var(--accent)}
 .gbar b{text-align:right;font-variant-numeric:tabular-nums}
 .wbars{display:flex;gap:8px;align-items:flex-end}
@@ -546,79 +532,6 @@ async function askWake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.current)askWake()});
 
 
-/* ---------- Figure degli esercizi ---------- */
-// Omino stilizzato. Angoli in gradi, 0 = verso il basso, 90 = verso destra, 180 = verso l'alto.
-// t = inclinazione del busto dalla verticale, th/sn = coscia e stinco, ua/fa = braccio e avambraccio, "2" = arto lontano.
-const RAD=Math.PI/180, f1=n=>n.toFixed(1);
-const seg=(p,a,l)=>[p[0]+l*Math.sin(a*RAD),p[1]+l*Math.cos(a*RAD)];
-const ln=(pts,cls)=>`<polyline class="${cls}" points="${pts.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}"/>`;
-function sideSvg(p,fg){
-  const tv=[22*Math.sin(p.t*RAD),-22*Math.cos(p.t*RAD)];
-  let hip,sh; if(p.s){sh=p.s;hip=[sh[0]-tv[0],sh[1]-tv[1]]}else{hip=p.h;sh=[hip[0]+tv[0],hip[1]+tv[1]]}
-  const hd=[sh[0]+tv[0]*.36,sh[1]+tv[1]*.36];
-  let o='',hands=[];
-  if(p.th2!==undefined){const k=seg(hip,p.th2,16);o+=ln([hip,k,seg(k,p.sn2,16)],'far')}
-  if(p.ua2!==undefined){const e=seg(sh,p.ua2,12),h=seg(e,p.fa2,12);o+=ln([sh,e,h],'far')}
-  if(p.th!==undefined){const k=seg(hip,p.th,16);o+=ln([hip,k,seg(k,p.sn,16)],'near')}
-  o+=ln([hip,sh],'near');
-  if(p.ua!==undefined){const e=seg(sh,p.ua,12),h=seg(e,p.fa,12);o+=ln([sh,e,h],'near');hands.push(h)}
-  o+=`<circle class="head" cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="5"/>`;
-  if(p.w)hands.forEach(h=>{o+=`<circle class="wt" cx="${f1(h[0])}" cy="${f1(h[1])}" r="3"/>`;if(fg.cb)o+=ln([h,[fg.cb[0],fg.cb[1]===null?h[1]:fg.cb[1]]],'eq thin')});
-  return o;
-}
-function frontSvg(p){
-  const bend=p.bend, sy=bend?38:24, hy=bend?48:46;
-  let o=ln([[46,hy],[45,78]],'near')+ln([[54,hy],[55,78]],'near')+ln([[50,sy],[50,hy]],'near');
-  o+=`<circle class="head" cx="50" cy="${bend?29:13}" r="5"/>`;
-  [-1,1].forEach(d=>{
-    const s=[50+d*8,sy],e=[s[0]+d*12*Math.sin(p.ua*RAD),s[1]+12*Math.cos(p.ua*RAD)],h=[e[0]+d*12*Math.sin(p.fa*RAD),e[1]+12*Math.cos(p.fa*RAD)];
-    o+=ln([[50,sy],s,e,h],'near')+(p.w?`<circle class="wt" cx="${f1(h[0])}" cy="${f1(h[1])}" r="3"/>`:'');
-  });
-  return o;
-}
-const FIG={
- bench:{eq:[[[32,60],[86,60]]],p:[{s:[50,56],t:-90,th:75,sn:0,ua:30,fa:180,w:1},{s:[50,56],t:-90,th:75,sn:0,ua:180,fa:180,w:1}]},
- incpress:{eq:[[[38,48],[64,62],[78,62]]],p:[{h:[64,58],t:-60,th:70,sn:0,ua:60,fa:170,w:1},{h:[64,58],t:-60,th:70,sn:0,ua:160,fa:160,w:1}]},
- pullup:{ng:1,eq:[[[28,8],[72,8]]],p:[{s:[46,32],t:-4,th:0,sn:-70,ua:166,fa:172},{s:[46,9],t:-4,th:0,sn:-70,ua:20,fa:172}]},
- pulley:{eq:[[[26,62],[54,62]]],cb:[96,null],p:[{h:[40,58],t:-5,th:80,sn:0,ua:90,fa:90,w:1},{h:[40,58],t:-12,th:80,sn:0,ua:-35,fa:90,w:1}]},
- facepull:{cb:[96,22],p:[{h:[40,44],t:0,th:0,sn:0,ua:90,fa:90,w:1},{h:[40,44],t:0,th:0,sn:0,ua:-85,fa:150,w:1}]},
- ohext:{cb:[8,62],p:[{h:[44,44],t:5,th:0,sn:0,ua:175,fa:-30,w:1},{h:[44,44],t:5,th:0,sn:0,ua:175,fa:175,w:1}]},
- curl:{p:[{h:[44,44],t:0,th:0,sn:0,ua:3,fa:3,w:1},{h:[44,44],t:0,th:0,sn:0,ua:3,fa:140,w:1}]},
- curlC:{cb:[8,76],p:[{h:[44,44],t:0,th:0,sn:0,ua:3,fa:3,w:1},{h:[44,44],t:0,th:0,sn:0,ua:3,fa:140,w:1}]},
- pallof:{p:[{h:[44,44],t:0,th:8,sn:-8,ua:0,fa:100,w:1},{h:[44,44],t:0,th:8,sn:-8,ua:90,fa:90,w:1}]},
- hipthrust:{eq:[[[20,54],[42,54],[42,78]]],p:[{s:[37,54],t:-45,th:110,sn:-8},{s:[37,54],t:-77,th:95,sn:0}]},
- rdl:{p:[{h:[50,44],t:0,th:0,sn:0,ua:0,fa:0,w:1},{h:[38,44],t:75,th:17,sn:17,ua:0,fa:0,w:1}]},
- bulgarian:{eq:[[[4,59],[26,59],[26,78]]],p:[{h:[40,46],t:5,th:25,sn:0,th2:-40,sn2:-100,ua:0,fa:0,w:1},{h:[40,58],t:10,th:75,sn:-5,th2:-45,sn2:-122,ua:0,fa:0,w:1}]},
- latpd:{eq:[[[34,64],[58,64]]],cb:[48,4],p:[{h:[50,60],t:-8,th:80,sn:0,ua:170,fa:170,w:1},{h:[50,60],t:-12,th:80,sn:0,ua:10,fa:170,w:1}]},
- oarow:{eq:[[[50,62],[92,62]]],p:[{h:[38,46],t:70,th:-5,sn:-5,ua2:0,fa2:0,ua:0,fa:0,w:1},{h:[38,46],t:70,th:-5,sn:-5,ua2:0,fa2:0,ua:-100,fa:0,w:1}]},
- sideplank:{p:[{s:[66,64],t:77,th:-77,sn:-77,ua:0,fa:-90}]},
- plank:{p:[{s:[66,66],t:80,th:-80,sn:-80,ua:0,fa:90}]},
- revcrunch:{p:[{s:[30,74],t:-90,th:180,sn:90,ua:90,fa:90},{s:[30,72],t:-105,th:-140,sn:150,ua:90,fa:90}]},
- frontsquat:{p:[{h:[48,44],t:0,th:0,sn:0,ua:70,fa:-110,w:1},{h:[42,58],t:15,th:70,sn:-30,ua:70,fa:-110,w:1}]},
- slrdl:{p:[{h:[48,46],t:0,th:0,sn:0,ua:0,fa:0,w:1},{h:[40,46],t:85,th:0,sn:0,th2:-95,sn2:-95,ua:0,fa:0,w:1}]},
- legcurl:{eq:[[[12,64],[80,64]]],p:[{h:[44,60],t:90,th:-90,sn:-90},{h:[44,60],t:90,th:-90,sn:-165}]},
- deadbug:{p:[{s:[38,74],t:-90,th:180,sn:90,th2:180,sn2:90,ua:180,fa:180,ua2:180,fa2:180},{s:[38,74],t:-90,th:180,sn:90,th2:90,sn2:90,ua:-90,fa:-90,ua2:180,fa2:180}]},
- cablecrunch:{cb:[60,4],p:[{h:[45,62],t:0,th:0,sn:-90,ua:50,fa:-150,w:1},{h:[45,62],t:60,th:0,sn:-90,ua:20,fa:-120,w:1}]},
- cardio:{p:[{h:[50,46],t:5,th:30,sn:5,th2:-25,sn2:-40,ua:40,fa:80,ua2:-30,fa2:-10},{h:[50,46],t:5,th:-25,sn:-40,th2:30,sn2:5,ua:-30,fa:-10,ua2:40,fa2:80}]},
- shpress:{v:'f',p:[{ua:75,fa:178,w:1},{ua:172,fa:176,w:1}]},
- latraiseD:{v:'f',p:[{ua:8,fa:8,w:1},{ua:85,fa:88,w:1}]},
- latraiseC:{v:'f',p:[{ua:8,fa:8,w:1},{ua:85,fa:88,w:1}]},
- revfly:{v:'f',p:[{ua:5,fa:5,w:1,bend:1},{ua:85,fa:88,w:1,bend:1}]}
-};
-// Foto reali: una stringa = immagine unica con Inizio e Fine affiancati; due stringhe = due immagini separate.
-const PHOTOS={pulley:'img/pulley.jpg'};
-function figHtml(id){
-  const ph=PHOTOS[id], vid=`<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(EX[id].name+' esecuzione corretta')}" target="_blank" rel="noopener">Guarda un video dell'esecuzione</a>`;
-  if(ph){const a=[].concat(ph);return `<div class="photos">${a.map((s,i)=>`<img src="${s}" alt="${EX[id].name}${a.length>1?(i?', fine':', inizio'):', inizio e fine'}" loading="lazy">`).join('')}</div>${vid}`}
-  const f=FIG[id];if(!f)return '';
-  const labels=f.p.length>1?['Inizio','Fine']:['Posizione'];
-  return `<div class="figs">${f.p.map((p,i)=>{
-    let body=(f.eq||[]).map(l=>ln(l,'eq')).join('');
-    body+=f.v==='f'?frontSvg(p):sideSvg(p,f);
-    return `<div class="fig"><span>${labels[i]}</span><svg viewBox="0 0 100 84" role="img" aria-label="${EX[id].name}, ${labels[i].toLowerCase()}">${f.ng?'':'<line class="gr" x1="2" y1="79" x2="98" y2="79"/>'}${body}</svg></div>`;
-  }).join('')}</div><a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(EX[id].name+' esecuzione corretta')}" target="_blank" rel="noopener">Guarda un video dell'esecuzione</a>`;
-}
-
 /* ---------- Rendering ---------- */
 const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const fmtDate=iso=>new Date(iso).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
@@ -635,7 +548,8 @@ function howHtml(id){
     <p><span class="t">Posizione di partenza</span>${h.pos}</p>
     <div><span class="t">Movimento</span><ol>${h.mov.map(x=>`<li>${x}</li>`).join('')}</ol></div>
     <p><span class="t">Respirazione</span>${h.resp}</p>
-    <div class="warn"><span class="t">Errori da evitare</span><ul>${h.err.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>`;
+    <div class="warn"><span class="t">Errori da evitare</span><ul>${h.err.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(EX[id].name+' esecuzione corretta')}" target="_blank" rel="noopener">Guarda un video dell'esecuzione</a></div></details>`;
 }
 function exHtml(entry,letter){
   const [id,n,lo,hi,rest]=entry.it, e=EX[id], c=S.current, sets=c.sets[id], sg=suggest(id,entry.it), L=lastFor(id,entry.it);
@@ -652,7 +566,7 @@ function exHtml(entry,letter){
     <button class="chk" data-act="chk" aria-label="Serie ${i+1} completata" aria-pressed="${s.done}">${CHECK}</button></div>`).join('');
   return `<section class="card" data-ex="${id}">
     <div class="exhead"><h3>${letter?`<span class="ab">${letter}</span>`:''}${e.name}</h3><div class="scheme">${scheme}</div></div>
-    <p class="cue">${e.cue}</p>${figHtml(id)}
+    <p class="cue">${e.cue}</p>
     <div class="last">${last}<span class="pill ${sg.t}">${sg.msg}</span></div>
     <div class="sets">${rows}</div>
     ${e.k==='min'?'':'<button class="btn small addset" data-act="add">+ Serie</button>'}
@@ -667,7 +581,7 @@ function sessionHtml(){
     const ss=b.items.length>1;
     body+=`<div class="block${ss?' ss':''}">${b.label?`<div class="sslabel">${b.label}</div>`:''}${b.items.map((it,ii)=>exHtml({it,b,bi,ii},ss?String.fromCharCode(65+ii):'')).join('')}</div>`;
   });
-  return `<button class="btn small" data-act="home" style="margin-bottom:12px">‹ Giorni e settimana</button><div class="sessionhead"><div><div class="muted" style="font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase">${day.tag} · ${day.time}</div><h2 style="margin:2px 0 0">${day.title}</h2><div class="muted" style="font-size:14px">${day.focus}</div></div>
+  return `<button class="btn small" data-act="home" style="margin-bottom:12px">‹ Giorni e settimana</button><div class="sessionhead"><div><div class="muted" style="font-size:13px">${day.tag} · ${day.time}</div><h2 style="margin:2px 0 0">${day.title}</h2><div class="muted" style="font-size:14px">${day.focus}</div></div>
       <div class="stat"><div id="elapsed">0:00</div><div id="prog">0/0 serie</div></div></div>
     <div class="bar"><i id="barfill"></i></div>
     <details class="card gen"><summary style="cursor:pointer;font-weight:600">Come progredire (regole generali)</summary>${genHtml()}</details>
@@ -689,7 +603,7 @@ function homeHtml(){
   const seg=`<div class="tabs" role="tablist" style="margin:0"><button role="tab" data-act="plan" data-plan="3" aria-selected="${pl==='3'}">Settimana da 3 giorni</button><button role="tab" data-act="plan" data-plan="2" aria-selected="${pl==='2'}">Settimana da 2 giorni</button></div>${pl==='2'?'<p class="muted" style="margin:0;font-size:14px">Due sedute complete da massimo 1 ora, per le settimane in cui riesci ad allenarti solo due volte.</p>':''}`;
   const pesata=pesoSettimana(new Date())?'':`<div class="card reminder"><div class="rtag">Da fare questa settimana</div><h2 style="margin:2px 0 6px">Pesata settimanale</h2><p class="muted" style="margin:0 0 10px;font-size:14px">Pesati e registra il valore: serve all'andamento nel report mensile.</p><button class="btn small primary" data-act="goreport">Inserisci il peso</button></div>`;
   return `<div class="stack">${seg}${resume}${pesata}${DAYS.filter(d=>d.plan===pl).map(d=>`<div class="card day"><div class="row"><div><div class="num">${d.tag} · ${d.time}</div><h2 style="margin:2px 0 0">${d.title}</h2><div class="muted" style="font-size:14px">${d.focus}</div></div></div>
-    <button class="btn ${S.current?'':'primary'}" data-act="start" data-day="${d.id}">${S.current?'Inizia (sostituisce quello in corso)':'Inizia allenamento'}</button></div>`).join('')}</div>`;
+    <button class="btn" data-act="start" data-day="${d.id}">${S.current?'Inizia (sostituisce quello in corso)':'Inizia allenamento'}</button></div>`).join('')}</div>`;
 }
 function spark(vals){
   if(vals.length<2)return '<svg viewBox="0 0 96 28"></svg>';

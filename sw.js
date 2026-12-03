@@ -1,7 +1,7 @@
 // Cache per l'uso offline. Cambia VERSION quando aggiorni index.html.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'scheda-' + VERSION;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/pulley.jpg'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
