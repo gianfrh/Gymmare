@@ -1,0 +1,6 @@
+[Unit]
+Description=Unisce i backup di Gymmare allo storico
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/gymmare/aggiorna.py

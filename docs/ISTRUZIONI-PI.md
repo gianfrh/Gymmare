@@ -1,34 +1,30 @@
-# Istruzioni per la sessione locale: Gymmare su Raspberry Pi
+# Gymmare: storico su Raspberry Pi
 
-Incolla questo come primo messaggio nella sessione di Claude Code aperta nella cartella del progetto,
-oppure scrivi solo: "Leggi docs/ISTRUZIONI-PI.md e procedi".
+Contesto e regole sono in CLAUDE.md. Il Pi si raggiunge con `ssh gian@raspberrypi.local`, solo quando è
+acceso l'hotspot del telefono.
 
----
+## Decisioni prese (21/12/2026)
+- L'app resta su GitHub Pages (repo `gianfrh/Gymmare`). Il Pi non la serve.
+- I dati passano solo tra telefono e Pi, con Syncthing. La sincronizzazione GitHub è stata tolta dall'app.
+- Il Pi conserva tutti i backup ricevuti.
+- Correzioni delle pesate ed eliminazioni delle sedute arrivano anche al Pi.
+- Notion automatico: rimandato.
+- `gianfrh/gymmare-dati`: non eliminarlo né modificarlo senza conferma. Se ne riparla dopo la prova completa.
 
-Repo: GitHub gianfrh/Gymmare (pubblico), clonato nella cartella corrente; branch principale main.
-Il contesto del progetto e le regole sono in CLAUDE.md.
+## Come funziona
+1. L'app scarica `gymmare-<AAAAMMGG-HHMMSS>.json` nella cartella Download.
+2. Syncthing condivide Download con `~/GymmareSync` sul Pi (invio e ricezione su entrambi i lati), con il
+   filtro di `pi/stignore.txt`.
+3. `gymmare.path` vede il file e avvia `gymmare.service`, che esegue `aggiorna.py`: unisce il file a
+   `~/gymmare/storico.json` e lo sposta in `~/gymmare/backup/`. Così sparisce anche dal telefono.
+   I file non validi finiscono in `~/gymmare/scartati/`; la versione precedente dello storico è `storico.prec.json`.
 
-Pi: si raggiunge con `ssh <ALIAS_O_UTENTE@IP>` (sostituisci; chiave già configurata). Verifica subito con
-`ssh -o BatchMode=yes <...> "echo ok"`.
-
-Architettura da realizzare:
-1. Telefono: a fine seduta e quando cambia un dato (pesate ecc.), l'app scarica in automatico un file
-   gymmare-<AAAAMMGG-HHMMSS>.json (stesso formato di "Esporta/Scarica file") nella cartella Download.
-   Il download non deve disturbare la seduta in corso.
-2. Syncthing sul telefono condivide la cartella Download con il Pi, con filtro (.stignore):
-   `!gymmare-*.json` e poi `*`.
-3. Pi: un servizio systemd (path unit o inotify) vede i file nuovi nella cartella Syncthing, li unisce
-   a uno storico.json principale (stessa logica di doImport: salta sedute e pesate già presenti) e poi
-   cancella i file elaborati, così la cancellazione si propaga anche al telefono.
-
-Prima di scrivere codice chiedimi:
-a) se il Pi deve anche servire l'app (serve HTTPS per la PWA: per esempio Tailscale);
-b) se deve aggiornare Notion in automatico (tools/notion-rows.js);
-c) se togliere la sincronizzazione GitHub o tenerla come backup.
-
-Storico esistente: è nel repo privato gianfrh/gymmare-dati (storico.json, 21 sedute dal 5/10 al 16/12/2026,
-4 pesate; scritto dalla sync GitHub dell'app). Usalo come storico.json iniziale sul Pi. Le sedute più recenti
-che sono solo sul telefono arriveranno con il primo file esportato e verranno unite.
-Non cancellare né modificare gymmare-dati senza chiedermelo.
-
-Infine documenta l'installazione sul Pi in un README.
+## Passi
+- [x] 1. Codice dell'app e script del Pi, con test sul PC
+- [x] 2. Sul Pi: `~/gymmare` (script e storico iniziale da `gymmare-dati`) e `~/GymmareSync` con `.stignore`
+- [x] 3. Unità systemd utente in `~/.config/systemd/user`, come per `cruscotto-salute`
+- [x] 4. Syncthing, cartella `gymmare`: filtro su entrambi i lati **prima** di condividere, perché `.stignore` non viene sincronizzato
+      e senza filtro partirebbe tutta la cartella Download
+- [x] 5. Pubblicazione dell'app (branch unito in `main`)
+- [ ] 6. Prova completa: seduta finta sul telefono, storico aggiornato sul Pi, poi eliminazione
+- [ ] 7. README dell'installazione sul Pi

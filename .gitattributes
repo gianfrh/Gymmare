@@ -1,0 +1,2 @@
+# File usati su Linux: sempre con fine riga LF, anche se scaricati su Windows
+pi/** text eol=lf

@@ -1,0 +1,8 @@
+[Unit]
+Description=Aggiorna lo storico Gymmare quando arriva un backup dal telefono
+
+[Path]
+PathExistsGlob=%h/GymmareSync/gymmare-*.json
+
+[Install]
+WantedBy=default.target
