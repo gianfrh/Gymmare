@@ -10,7 +10,7 @@
 - Dati della scheda: in `index.html` da `const GROUPS = {` fino a `/* ---------- Stato e salvataggio`.
 - Storico: nel localStorage del telefono, chiave `scheda-allenamento-v1`, oggetto `S = {sessions, current, ...}`. Formato uguale al backup ("Esporta"/"Crea file ora").
 - `doImport()` in `index.html`: unisce un backup allo storico saltando sedute (per `id`) e pesate già presenti.
-- Backup automatico: a fine seduta e quando cambia un dato, l'app scarica `gymmare-AAAAMMGG-HHMMSS.json` in Download (`backupAuto()`), mai durante la seduta. Il file contiene lo storico completo, più `creato` (data) e `deleted` (id delle sedute eliminate).
+- Backup automatico: a fine seduta e quando cambia un dato, l'app salva `gymmare-AAAAMMGG-HHMMSS.json` (`backupAuto()`), mai durante la seduta. Lo scrive nella cartella scelta in Storico (sul telefono `Download/gymmare`, condivisa con Syncthing); se non è stata scelta, lo scarica in Download. Il file contiene lo storico completo, più `creato` (data) e `deleted` (id delle sedute eliminate).
 - `pi/`: script e unità systemd per il Raspberry Pi. `aggiorna.py` unisce i backup a `storico.json`; test con `python -m unittest discover pi`.
 - La copia principale dello storico è quella sul telefono. Il repo privato `gianfrh/gymmare-dati` era la vecchia sincronizzazione GitHub: ora l'app non ci scrive più.
 - L'app è pubblicata con GitHub Pages da `main`. Il repo è pubblico: non metterci mai sedute o pesate vere.

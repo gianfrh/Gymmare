@@ -12,8 +12,10 @@ acceso l'hotspot del telefono.
 - `gianfrh/gymmare-dati`: non eliminarlo né modificarlo senza conferma. Se ne riparla dopo la prova completa.
 
 ## Come funziona
-1. L'app scarica `gymmare-<AAAAMMGG-HHMMSS>.json` nella cartella Download.
-2. Syncthing condivide Download con `~/GymmareSync` sul Pi (invio e ricezione su entrambi i lati), con il
+1. L'app scrive `gymmare-<AAAAMMGG-HHMMSS>.json` in `Download/gymmare`, la cartella scelta una volta in
+   Storico > "Scegli cartella" (serve Chrome 132 o successivo). Se Android chiede di nuovo il permesso, basta
+   consentirlo; se manca, il file resta in attesa fino al salvataggio successivo o a "Crea file ora".
+2. Syncthing condivide `Download/gymmare` con `~/GymmareSync` sul Pi (invio e ricezione su entrambi i lati), con il
    filtro di `pi/stignore.txt`.
 3. `gymmare.path` vede il file e avvia `gymmare.service`, che esegue `aggiorna.py`: unisce il file a
    `~/gymmare/storico.json` e lo sposta in `~/gymmare/backup/`. Così sparisce anche dal telefono.
@@ -24,7 +26,8 @@ acceso l'hotspot del telefono.
 - [x] 2. Sul Pi: `~/gymmare` (script e storico iniziale da `gymmare-dati`) e `~/GymmareSync` con `.stignore`
 - [x] 3. Unità systemd utente in `~/.config/systemd/user`, come per `cruscotto-salute`
 - [x] 4. Syncthing, cartella `gymmare`: filtro su entrambi i lati **prima** di condividere, perché `.stignore` non viene sincronizzato
-      e senza filtro partirebbe tutta la cartella Download
+      (sul telefono la cartella è `Download/gymmare`)
 - [x] 5. Pubblicazione dell'app (branch unito in `main`)
+- [ ] 5b. Scrittura diretta in `Download/gymmare` (cache v5): da pubblicare e provare sul telefono
 - [ ] 6. Prova completa: seduta finta sul telefono, storico aggiornato sul Pi, poi eliminazione
 - [ ] 7. README dell'installazione sul Pi

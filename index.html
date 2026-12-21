@@ -708,8 +708,10 @@ const bkData=()=>JSON.stringify({app:'scheda-allenamento',v:1,creato:new Date().
 function bkMsg(t){const m=$('#bkmsg');if(m)m.textContent=t}
 
 /* ---------- File di backup per il Raspberry Pi ----------
-   A fine seduta e quando cambia un dato, lo storico completo viene scaricato come gymmare-AAAAMMGG-HHMMSS.json.
+   A fine seduta e quando cambia un dato, lo storico completo viene salvato come gymmare-AAAAMMGG-HHMMSS.json
+   nella cartella scelta (quella condivisa con Syncthing) oppure, se non è stata scelta, scaricato in Download.
    Syncthing manda il file al Pi, che aggiorna il suo storico (vedi la cartella pi/). */
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AUTO_KEY='gymmare-file';
 function autoCfg(){try{return JSON.parse(localStorage.getItem(AUTO_KEY)||'null')||{}}catch(e){return {}}}
 function autoSet(c){try{localStorage.setItem(AUTO_KEY,JSON.stringify(c))}catch(e){}}
@@ -717,23 +719,52 @@ function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|
 // Impronta dei soli dati (senza data di creazione né piano): se non cambia, non serve un file nuovo.
 const datiHash=()=>hashStr(JSON.stringify([S.sessions,S.weights||[],S.deleted||[]]));
 function nomeFile(d){const p=n=>String(n).padStart(2,'0');return 'gymmare-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.json'}
-function scaricaBackup(){
+function scarica(testo){
+  const u=URL.createObjectURL(new Blob([testo],{type:'application/json'})),l=document.createElement('a');
+  l.href=u;l.download=nomeFile(new Date());document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+// La cartella scelta è un oggetto del browser: si può conservare solo in IndexedDB, non nel localStorage.
+function dbCartella(modo,fn){return new Promise((ok,ko)=>{
+  const r=indexedDB.open('gymmare',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onerror=()=>ko(r.error);
+  r.onsuccess=()=>{const db=r.result,x=db.transaction('h',modo),q=fn(x.objectStore('h'));
+    x.oncomplete=()=>{db.close();ok(q.result)};x.onerror=x.onabort=()=>{db.close();ko(x.error)}}})}
+let dirH=null;
+const dirPronta=(autoCfg().dir?dbCartella('readonly',s=>s.get('dir')):Promise.resolve(null)).then(h=>{dirH=h||null},()=>{});
+async function salvaInCartella(testo){
+  await dirPronta;if(!dirH)throw new Error('scegli di nuovo la cartella');
+  // Su Android il permesso può scadere quando l'app si chiude: si può richiedere solo subito dopo un tocco.
+  const o={mode:'readwrite'};let p=await dirH.queryPermission(o);
+  if(p!=='granted'&&navigator.userActivation&&navigator.userActivation.isActive)p=await dirH.requestPermission(o);
+  if(p!=='granted')throw new Error('serve il permesso per la cartella, premi "Crea file ora"');
+  const nome=nomeFile(new Date()),f=await dirH.getFileHandle(nome,{create:true});
+  try{const w=await f.createWritable();await w.write(testo);await w.close()}
+  catch(e){try{await dirH.removeEntry(nome)}catch(_){}throw e}
+}
+let scrivendo=false;
+async function creaFile(){
+  if(scrivendo)return;scrivendo=true;
+  const h=datiHash(),testo=bkData();let ok=false;
   try{
-    const u=URL.createObjectURL(new Blob([bkData()],{type:'application/json'})),l=document.createElement('a');
-    l.href=u;l.download=nomeFile(new Date());document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
-    autoSet({...autoCfg(),hash:datiHash(),last:Date.now()});return true;
-  }catch(e){return false}
+    if(autoCfg().dir)await salvaInCartella(testo);else scarica(testo);
+    autoSet({...autoCfg(),hash:h,last:Date.now(),err:''});ok=true;
+  }catch(e){autoSet({...autoCfg(),err:e.message||'errore sconosciuto'})}
+  scrivendo=false;
+  const m=$('#autost');if(m)m.textContent=autoStato();
+  if(ok&&h!==datiHash())backupAuto(); // dati cambiati durante la scrittura
 }
-function backupAuto(){
-  const c=autoCfg();
-  if(S.current||c.off)return;
-  if(!S.sessions.length&&!(S.weights||[]).length&&!(S.deleted||[]).length)return;
-  if(c.hash!==datiHash())scaricaBackup();
+const haDati=()=>S.sessions.length||(S.weights||[]).length||(S.deleted||[]).length;
+function backupAuto(){const c=autoCfg();if(!S.current&&!c.off&&haDati()&&c.hash!==datiHash())creaFile()}
+async function scegliCartella(){
+  let h;try{h=await window.showDirectoryPicker({id:'gymmare',mode:'readwrite',startIn:'downloads'})}
+  catch(e){if(e.name!=='AbortError'){autoSet({...autoCfg(),err:'cartella non utilizzabile ('+e.message+')'});render()}return}
+  try{await dbCartella('readwrite',s=>s.put(h,'dir'))}catch(e){autoSet({...autoCfg(),err:'cartella non memorizzata'});render();return}
+  dirH=h;autoSet({...autoCfg(),dir:h.name,err:''});
+  if(haDati())await creaFile();render();
 }
-function autoStato(){const c=autoCfg();return (c.off?'Disattivato. ':'')+(c.last?'Ultimo file creato: '+new Date(c.last).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})+'.':'Nessun file creato finora.')}
-function autoHtml(){return `<div class="card gen"><h2>Backup su Raspberry Pi</h2><p class="muted" style="margin:0 0 10px">A fine seduta, e quando cambi una pesata o elimini una seduta, l'app salva un file <b>gymmare-...json</b> nella cartella Download. Syncthing lo invia al Raspberry Pi appena è raggiungibile, poi il file sparisce da solo.</p>
-  <div class="btnrow"><button class="btn small primary" data-act="dl">Crea file ora</button><button class="btn small" data-act="autotgl">${autoCfg().off?'Attiva':'Disattiva'}</button></div>
-  <div class="muted" style="font-size:14px;margin-top:6px">${autoStato()}</div></div>`}
+function autoStato(){const c=autoCfg();return (c.off?'Disattivato. ':'')+(c.err?'File in attesa: '+c.err+'. ':'')+(c.last?'Ultimo file creato: '+new Date(c.last).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})+'.':'Nessun file creato finora.')}
+function autoHtml(){const c=autoCfg();return `<div class="card gen"><h2>Backup su Raspberry Pi</h2><p class="muted" style="margin:0 0 10px">A fine seduta, e quando cambi una pesata o elimini una seduta, l'app salva un file <b>gymmare-...json</b> nella cartella <b>${c.dir?esc(c.dir):'Download'}</b>. Syncthing lo invia al Raspberry Pi appena è raggiungibile, poi il file sparisce da solo.</p>
+  <div class="btnrow"><button class="btn small primary" data-act="dl">Crea file ora</button>${window.showDirectoryPicker?`<button class="btn small" data-act="dirset">${c.dir?'Cambia cartella':'Scegli cartella'}</button>`:''}${c.dir?'<button class="btn small" data-act="diroff">Usa Download</button>':''}<button class="btn small" data-act="autotgl">${c.off?'Attiva':'Disattiva'}</button></div>
+  <div id="autost" class="muted" style="font-size:14px;margin-top:6px" aria-live="polite">${esc(autoStato())}</div></div>`}
 function doImport(txt){
   let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg('Testo non valido: assicurati di aver copiato tutto il backup.');return}
   if(!d||!Array.isArray(d.sessions)){bkMsg('Backup non riconosciuto.');return}
@@ -1020,7 +1051,9 @@ $('#view').addEventListener('click',e=>{
   }
   else if(a==='exp'){const t=bkData(),ta=$('#bk');ta.value=t;ta.focus();ta.select();
     try{navigator.clipboard.writeText(t).then(()=>bkMsg('Backup copiato negli appunti ('+S.sessions.length+' sedute). Incollalo nella nuova app.'),()=>bkMsg('Copia il testo nel riquadro: tieni premuto, Seleziona tutto, Copia.'))}catch(err){bkMsg('Copia il testo nel riquadro: tieni premuto, Seleziona tutto, Copia.')}}
-  else if(a==='dl'){const ok=scaricaBackup();render();bkMsg(ok?'Se il download non parte, usa Esporta (copia).':'Download non disponibile qui: usa Esporta (copia).')}
+  else if(a==='dl'){creaFile()}
+  else if(a==='dirset'){scegliCartella()}
+  else if(a==='diroff'){const c=autoCfg();delete c.dir;c.err='';autoSet(c);dirH=null;render()}
   else if(a==='imp'){doImport($('#bk').value)}
   else if(a==='autotgl'){const c=autoCfg();c.off=!c.off;autoSet(c);backupAuto();render()}
   else if(a==='del'){
