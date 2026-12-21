@@ -5,7 +5,7 @@ oppure scrivi solo: "Leggi docs/ISTRUZIONI-PI.md e procedi".
 
 ---
 
-Repo: GitHub gianfrh/Gymmare (privato), clonato nella cartella corrente; branch principale main.
+Repo: GitHub gianfrh/Gymmare (pubblico), clonato nella cartella corrente; branch principale main.
 Il contesto del progetto e le regole sono in CLAUDE.md.
 
 Pi: si raggiunge con `ssh <ALIAS_O_UTENTE@IP>` (sostituisci; chiave già configurata). Verifica subito con
@@ -25,5 +25,10 @@ Prima di scrivere codice chiedimi:
 a) se il Pi deve anche servire l'app (serve HTTPS per la PWA: per esempio Tailscale);
 b) se deve aggiornare Notion in automatico (tools/notion-rows.js);
 c) se togliere la sincronizzazione GitHub o tenerla come backup.
+
+Storico esistente: è nel repo privato gianfrh/gymmare-dati (storico.json, 20 sedute dal 5/10 al 14/12/2026,
+4 pesate; scritto dalla sync GitHub dell'app). Usalo come storico.json iniziale sul Pi. Le sedute più recenti
+che sono solo sul telefono arriveranno con il primo file esportato e verranno unite.
+Non cancellare né modificare gymmare-dati senza chiedermelo.
 
 Infine documenta l'installazione sul Pi in un README.

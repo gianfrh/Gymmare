@@ -11,6 +11,7 @@
 - Storico: nel localStorage del telefono, chiave `scheda-allenamento-v1`, oggetto `S = {sessions, current, ...}`. Formato uguale al backup ("Esporta"/"Scarica file").
 - `doImport()` in `index.html`: unisce un backup allo storico saltando sedute (per `id`) e pesate già presenti.
 - Sincronizzazione attuale: a fine seduta lo storico viene inviato a GitHub (`storico.json`) dalla sezione "Sincronizzazione su GitHub" (`syncGh`).
+- Lo storico sincronizzato è nel repo privato `gianfrh/gymmare-dati` (`storico.json`, chiavi `app, v, plan, sessions, weights`). La copia principale resta quella sul telefono.
 - `tools/notion-rows.js`: converte `storico.json` nelle righe del database Notion "Storico allenamenti".
 - Quando modifichi `index.html`, incrementa `VERSION` in `sw.js`.
 
