@@ -26,7 +26,7 @@ a) se il Pi deve anche servire l'app (serve HTTPS per la PWA: per esempio Tailsc
 b) se deve aggiornare Notion in automatico (tools/notion-rows.js);
 c) se togliere la sincronizzazione GitHub o tenerla come backup.
 
-Storico esistente: è nel repo privato gianfrh/gymmare-dati (storico.json, 20 sedute dal 5/10 al 14/12/2026,
+Storico esistente: è nel repo privato gianfrh/gymmare-dati (storico.json, 21 sedute dal 5/10 al 16/12/2026,
 4 pesate; scritto dalla sync GitHub dell'app). Usalo come storico.json iniziale sul Pi. Le sedute più recenti
 che sono solo sul telefono arriveranno con il primo file esportato e verranno unite.
 Non cancellare né modificare gymmare-dati senza chiedermelo.
