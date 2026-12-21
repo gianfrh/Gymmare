@@ -28,6 +28,10 @@ acceso l'hotspot del telefono.
 - [x] 4. Syncthing, cartella `gymmare`: filtro su entrambi i lati **prima** di condividere, perché `.stignore` non viene sincronizzato
       (sul telefono la cartella è `Download/gymmare`)
 - [x] 5. Pubblicazione dell'app (branch unito in `main`)
-- [ ] 5b. Scrittura diretta in `Download/gymmare` (cache v5): da pubblicare e provare sul telefono
-- [ ] 6. Prova completa: seduta finta sul telefono, storico aggiornato sul Pi, poi eliminazione
-- [ ] 7. README dell'installazione sul Pi
+- [x] 5b. Scrittura diretta in `Download/gymmare` (cache v5): pubblicata, primi backup ricevuti dal telefono il 21/12
+- [x] 6. Prova completa: seduta finta sul telefono, storico aggiornato sul Pi, poi eliminazione
+- [x] 7. README dell'installazione: `pi/README.md`
+
+## Da decidere
+- `gymmare-dati`: tenerlo come archivio o eliminarlo.
+- Vecchio token GitHub dell'app: da revocare.
